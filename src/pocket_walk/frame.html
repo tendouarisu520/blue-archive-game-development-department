@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' file:; img-src blob: data:; style-src 'unsafe-inline'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>游戏开发部 · 部室漫游</title>
+<link rel="icon" href="data:,">
+<!--STYLE-->
+</head>
+<body data-state="busy" data-period="0">
+<script>if(/^#N(?:-|$)/i.test(location.hash))document.body.dataset.period="1"</script>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 11h1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"/><path d="M17.5 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2.25"/><circle cx="15" cy="17" r="2.25"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 2.1-2.5 2-2.5 4.1m0 3h.02"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5m-18 0h5v5"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 16h16m-9-2 2-2 2 2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 6 6v2M9 5l-5 5 5 5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 .8 6.2M3.5 5v5.5H9"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="9.5"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M4.2 8.9A21 21 0 0 0 2 12s3.8 7 10 7a10 10 0 0 0 3.8-.8M8.6 5.65A9.7 9.7 0 0 1 12 5c6.2 0 10 7 10 7s-1 1.8-2.7 3.5M3 3l18 18M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 13l9 5 9-5M3 17l9 5 9-5M3 3h4M17 3h4"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 12h12M9 9l-3 3 3 3m6-6 3 3-3 3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v6m10 4h-6M12 22v-6M2 12h6"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-model" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10m-4.5-12.5 9-5"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</defs>
+</svg>
+<div id="app">
+  <header class="topbar">
+    <div class="title">
+      <button id="toggle" class="icon" data-icon="layout" aria-label="浏览机位" aria-expanded="false" aria-controls="library"></button>
+      <div class="brand" aria-hidden="true">
+        <svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M3 10 17 2l14 8v14L17 32 3 24zM3 10l14 8 14-8M17 18v14M10 6l14 8v5"/>
+          <path d="M3 20l7-4v8l-3 2" fill="currentColor"/>
+          <circle cx="24" cy="22" r="2.4" fill="var(--sun)" stroke="none"/>
+        </svg>
+      </div>
+      <h1>游戏开发部<span>部室漫游</span></h1>
+    </div>
+    <div class="times" role="group" aria-label="时间">
+      <button id="day" data-icon="sun" aria-pressed="true"><span>午后</span></button>
+      <button id="night" data-icon="moon" aria-pressed="false"><span>深夜</span></button>
+    </div>
+    <nav class="tools" aria-label="画面工具">
+      <button id="entry" data-icon="enter" title="从门口进入 (G)">进屋</button>
+      <button id="mode" data-icon="model" title="材质、白模与网格 (M)"><span>材质</span></button>
+      <button id="settings" class="icon" data-icon="gear" aria-label="查看选项" aria-expanded="false"></button>
+      <button id="help" class="icon" data-icon="help" aria-label="操作说明"></button>
+      <button id="full" class="icon" data-icon="full" aria-label="全屏"></button>
+      <button id="clean" class="icon" data-icon="clear" aria-label="收起全部控件"></button>
+    </nav>
+  </header>
+  <div class="workspace">
+    <button id="scrim" aria-label="关闭机位列表" tabindex="-1"></button>
+    <aside id="library" aria-label="浏览机位">
+      <div class="libhead"><h2>取景位置</h2><span class="tiny" id="count"></span><button class="icon" id="mini" hidden aria-pressed="false" data-icon="grid" aria-label="显示机位缩略图"></button><button class="icon" id="closeLib" data-icon="close" aria-label="收起机位列表"></button></div>
+      <div id="mapwrap">
+        <div id="plan" aria-label="相机方位示意">
+          <canvas width="512" height="288" id="floor"></canvas>
+          <svg viewBox="0 0 512 288" id="needle" aria-hidden="true">
+            <g id="aim" transform="translate(238 132)">
+              <path d="M0 0 59-40A70 70 0 0 1 59 40Z" fill="currentColor" opacity=".19"/>
+              <path d="M-8 0H68" stroke="currentColor" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <circle r="10" fill="var(--paper)" stroke="currentColor" stroke-width="3"/>
+              <path d="M-6-6 12 0-6 6Z" fill="currentColor"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mapcaption"><span>窗侧</span><span id="mapkey">视点与朝向</span><span>入口侧</span></div>
+      </div>
+      <div class="railhead">
+        <label class="search"><svg class="ico"><use href="#i-search"/></svg>
+          <input type="search" id="search" aria-label="按编号或名称寻找机位" placeholder="搜索机位或编号" spellcheck="false" autocomplete="off">
+        </label>
+        <div class="tabs" role="group" aria-label="机位分类">
+          <button aria-pressed="true" id="chosen">精选</button>
+          <button aria-pressed="false" id="every">全部</button>
+          <button aria-pressed="false" id="marks" data-icon="pin">收藏</button>
+        </div>
+      </div>
+      <div id="rail" tabindex="0" aria-label="机位列表"></div>
+      <div class="imprint"><i></i><span id="typeTag">预烘焙光照</span><span>静态场景</span></div>
+    </aside>
+    <main id="stage" aria-label="部室三维视图">
+      <div id="matte">
+        <div id="frame">
+          <div id="covers">
+            <img id="cover0" alt="午后原机位静帧" draggable="false" <!--COVER0-->>
+            <img id="cover1" alt="深夜原机位静帧" draggable="false" <!--COVER1-->>
+          </div>
+          <canvas id="view" aria-label="部室，拖动改变视角，点选物件聚焦" tabindex="0"></canvas>
+          <div id="marker" hidden></div>
+          <noscript>浏览三维模型需要启用本地脚本。</noscript>
+        </div>
+        <div id="load" role="status" aria-live="polite">
+          <div><span id="loadword">正在展开部室</span><strong id="percent">0%</strong></div>
+          <div class="track"><div id="bar"></div></div>
+        </div>
+        <div id="item" hidden>
+          <div class="what"><span id="partname"></span><span class="tiny" id="partno"></span></div>
+          <button id="closer" data-icon="target">靠近</button>
+          <button id="hideItem" data-icon="hide">隐去</button>
+          <button id="cancelItem" class="icon" data-icon="close" aria-label="取消点选"></button>
+        </div>
+        <div id="notice" hidden role="status">
+          <div><b id="titleNote">当前显示静帧</b><span id="reason"></span></div>
+          <button id="retry">重试</button>
+          <button id="dismiss" data-icon="close" aria-label="收起提示" class="icon"></button>
+        </div>
+        <button id="showUI" class="icon" data-icon="restore" aria-label="显示控件"></button>
+        <div id="transient" hidden aria-live="polite"></div>
+      </div>
+      <footer class="tray">
+        <div id="switcher">
+          <button class="icon" id="previous" data-icon="left" aria-label="上一机位"></button>
+          <button id="current" title="浏览机位"><span id="cameraKey">A</span><span id="cameraTitle">剧情主视角</span></button>
+          <button class="icon" id="next" data-icon="right" aria-label="下一机位"></button>
+        </div>
+        <div class="guidance"><span>拖动环绕</span><i></i><span>滚轮推拉</span><i></i><span>点选聚焦</span></div>
+        <div class="actions">
+          <button id="back" class="icon" data-icon="back" aria-label="上一步" disabled></button>
+          <button id="reset" class="icon" data-icon="home" aria-label="还原当前机位"></button>
+          <span></span>
+          <button id="turn" data-icon="orbit" aria-pressed="false"><span>环绕</span></button>
+          <button id="slice" data-icon="cut" aria-expanded="false"><span>遮挡</span><b></b></button>
+          <button id="expand" data-icon="fit" class="icon" aria-label="延展至窗口" aria-pressed="false"></button>
+          <button id="save" class="icon" data-icon="photo" aria-label="保存当前画面"></button>
+        </div>
+        <div class="stilltools">
+          <span>静帧浏览</span><button class="icon" id="smaller" data-icon="minus" aria-label="缩小"></button>
+          <button id="stillFit">适应窗口</button><button class="icon" id="larger" data-icon="plus" aria-label="放大"></button>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <section id="options" class="flyout" hidden aria-label="查看选项">
+    <div class="cap"><h2>查看选项</h2><button id="closeOptions" class="icon" data-icon="close" aria-label="关闭选项"></button></div>
+    <button id="stand" class="option" data-icon="enter">从门口进入　G</button>
+    <label class="stack">模型显示　M
+      <select id="surface">
+        <option value="0">材质与光照</option>
+        <option value="1">白模 · 按面着色</option>
+        <option value="2">三角网格 · 透明层除外</option>
+      </select>
+    </label>
+    <label class="stack">画质
+      <select id="quality">
+        <option value="auto">自动适配</option>
+        <option value="max">精细 · 原纹理</option>
+        <option value="low">轻量 · 省显存</option>
+      </select>
+    </label>
+    <p id="technical"></p>
+    <button id="toggleStill" class="option" data-icon="photo">切换到静帧浏览</button>
+    <button id="full2" class="option" data-icon="full">全屏查看</button>
+    <button id="help2" class="option" data-icon="help">操作说明</button>
+  </section>
+  <section id="cut" class="flyout" hidden aria-label="遮挡处理">
+    <div class="cap"><h2>遮挡处理</h2><button id="closeCut" class="icon" data-icon="close" aria-label="关闭遮挡选项"></button></div>
+    <label class="stack">裁去前景 <output id="cutvalue">关闭</output>
+      <input type="range" min="0" max="97" step="1" value="0" id="near">
+    </label>
+    <label class="check"><input type="checkbox" id="glass">允许选中透明表面</label>
+    <p id="occlusion">点选一件物品后，可将它单独隐去。</p>
+    <button id="reveal" class="solid">恢复全部遮挡</button>
+  </section>
+</div>
+<dialog id="guide" aria-labelledby="gt">
+  <div class="cap"><h2 id="gt">漫游指南</h2><button class="icon" id="closeGuide" aria-label="关闭指南" data-icon="close"></button></div>
+  <p>这是按背景重建的静态模型。午后与深夜光照分别烘焙，转动镜头时光影保持固定。未展示的背面与内部由建模者推定。</p>
+  <dl>
+    <dt>浏览</dt><dd>选择机位或按左右方向键。默认保留原画幅和镜头移轴，点击延展图标可看到画幅以外。</dd>
+    <dt>进屋</dt><dd>G 从门口进入。WASD 按住移动，Shift 加速，Q E 升降。可穿过家具观察内部。</dd>
+    <dt>模型</dt><dd>M 循环切换材质、白模和网格。网格显示便携版三角面，移动时暂隐。</dd>
+    <dt>移动</dt><dd>拖动环绕焦点，切换到环顾可原地转头。右键拖动平移，滚轮推拉。触屏可双指平移或捏合。</dd>
+    <dt>细看</dt><dd>点选物件设置焦点，再选靠近或隐去。遮挡菜单可裁去前景。上一步能找回上一视点。</dd>
+    <dt>快捷键</dt><dd>R 还原，Shift + R 回到主视角，H 收起控件，1 与 2 切换午后和深夜。收藏仅本次打开有效。</dd>
+  </dl>
+  <div class="guidefoot"><span>方位简图取自模型的两道水平切线。</span><span id="total"></span></div>
+</dialog>
+<!--DATA-->
+</body>
+</html>
+
+

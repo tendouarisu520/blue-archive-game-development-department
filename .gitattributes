@@ -1,0 +1,7 @@
+* -text
+WalkData/*.js -diff
+*.jpg binary
+*.png binary
+GDD_Walk.html -diff
+GDD_Sources.html -diff
+

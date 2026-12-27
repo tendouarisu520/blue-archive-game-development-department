@@ -1,0 +1,32 @@
+{
+ "scenes": [
+  {
+   "scene": "01   /   游戏开发部   ·   午后",
+   "objects": 15546,
+   "cameras": 85,
+   "lights": 508,
+   "meshes": 13810,
+   "triangles": 13520718,
+   "shared": 13799
+  },
+  {
+   "scene": "02   /   游戏开发部   ·   深夜",
+   "objects": 15534,
+   "cameras": 85,
+   "lights": 496,
+   "meshes": 13810,
+   "triangles": 13520542,
+   "shared": 13799
+  }
+ ],
+ "images": 155,
+ "mesh_data": 6862,
+ "materials": 1142,
+ "texts": [
+  "00 · 部室导览.txt",
+  "01   /   五组抽屉的使用",
+  "01 · finish_panel.py"
+ ],
+ "embedded": "69c0598918b759fd5ffac4456ebb89a18e5f20d991debc481ffc9d6ffefd8729",
+ "libraries": 0
+}

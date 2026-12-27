@@ -1,0 +1,16 @@
+*.blend*
+*.glb
+*.exr
+*.zip
+*.tmp
+*.log
+*.bak
+__pycache__/
+.env*
+.venv/
+node_modules/
+Thumbs.db
+.DS_Store
+src/pocket_walk/tmp/
+src/pocket_walk/stage/
+
